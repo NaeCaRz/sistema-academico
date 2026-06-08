@@ -1,0 +1,164 @@
+<div class="attendance-container">
+  <div class="page-header">
+    <h1>Gestión de Asistencia</h1>
+    <p>Registra y consulta la asistencia de estudiantes por asignatura y fecha</p>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters-card">
+    <div class="filter-group">
+      <label>Asignatura</label>
+      <select [(ngModel)]="filtroAsignaturaId">
+        <option [value]="null">Todas</option>
+        <option *ngFor="let a of asignaturas" [value]="a.id">{{ a.nombre }}</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Estudiante</label>
+      <select [(ngModel)]="filtroEstudianteId">
+        <option [value]="null">Todos</option>
+        <option *ngFor="let e of estudiantes" [value]="e.id">{{ e.nombre }} {{ e.apellidos }}</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Fecha</label>
+      <input type="date" [(ngModel)]="filtroFecha">
+    </div>
+    <button class="btn-filter" (click)="aplicarFiltros()">Buscar</button>
+    <button class="btn-new" (click)="openModal()">+ Nueva Asistencia</button>
+  </div>
+
+  <div *ngIf="loading">Cargando asistencias...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <!-- Tabla -->
+  <table class="attendance-table" *ngIf="!loading && asistencias.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Estudiante</th>
+        <th>Asignatura</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th>Justificado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+         <tr *ngFor="let a of paginatedAsistencias">
+        <td>{{ a.id }}</td>
+        <td>{{ a.estudiante_nombre }} {{ a.estudiante_apellidos }}</td>
+        <td>{{ a.asignatura_nombre }}</td>
+        <td>{{ a.fecha }}</td>
+        <td>
+          <span [ngClass]="{
+            'badge-presente': a.estado === 'presente',
+            'badge-ausente': a.estado === 'ausente',
+            'badge-tardanza': a.estado === 'tardanza',
+            'badge-justificado': a.estado === 'justificado'
+          }">{{ a.estado }}</span>
+        </td>
+        <td>{{ a.justificado ? 'Sí' : 'No' }}</td>
+        <td>
+          <button class="edit-btn" (click)="openModal(true, a)">✏️</button>
+          <button class="delete-btn" (click)="deleteAsistencia(a.id)">🗑️</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!loading && asistencias.length === 0 && !error">
+    No hay registros de asistencia.
+  </div>
+ 
+  <!-- Mensaje de no datos -->
+<div *ngIf="!loading && asistencias.length === 0 && !error">
+  No hay registros de asistencia.
+</div>
+
+<!-- Controles de paginación -->
+<div class="pagination" *ngIf="asistencias.length > 0">
+  <button (click)="prevPage()" [disabled]="currentPage === 1">Anterior</button>
+  <span>Página {{ currentPage }} de {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages">Siguiente</button>
+</div>
+<div class="pagination-info" *ngIf="asistencias.length > 0">
+  Mostrando {{ (currentPage-1)*pageSize + 1 }} - 
+  {{ Math.min(currentPage * pageSize, asistencias.length) }} de {{ asistencias.length }} registros
+</div>
+
+
+  <!-- Modal -->
+  <div *ngIf="showModal" class="modal">
+    <div class="modal-content">
+      <h3>{{ editMode ? 'Editar Asistencia' : 'Nueva Asistencia' }}</h3>
+      <label>Estudiante *</label>
+      <select [(ngModel)]="formData.estudiante_id" required>
+        <option [value]="null">-- Seleccione --</option>
+        <option *ngFor="let e of estudiantes" [value]="e.id">{{ e.nombre }} {{ e.apellidos }}</option>
+      </select>
+      <label>Asignatura *</label>
+      <select [(ngModel)]="formData.asignatura_id" required>
+        <option [value]="null">-- Seleccione --</option>
+        <option *ngFor="let a of asignaturas" [value]="a.id">{{ a.nombre }}</option>
+      </select>
+      <label>Fecha *</label>
+      <input type="date" [(ngModel)]="formData.fecha" required>
+      <label>Estado *</label>
+      <select [(ngModel)]="formData.estado">
+        <option value="presente">Presente</option>
+        <option value="ausente">Ausente</option>
+        <option value="tardanza">Tardanza</option>
+        <option value="justificado">Justificado</option>
+      </select>
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="formData.justificado"> Justificado
+      </label>
+      <div class="modal-actions">
+        <button (click)="saveAsistencia()">Guardar</button>
+        <button (click)="closeModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+  <div class="heatmap-section">
+  <h3>Asistencia por Asignatura</h3>
+  <div class="heatmap-bars">
+    <div *ngFor="let sub of stats.por_subject" class="heat-bar">
+      <span class="subject-name">{{ sub.asignatura__nombre }}</span>
+      <div class="bar-container">
+        <div class="bar-presente" [style.width.%]="sub.porcentaje_presentes" 
+             title="Presente: {{ sub.porcentaje_presentes }}%"></div>
+        <div class="bar-riesgo" [style.width.%]="sub.porcentaje_riesgo" 
+             title="Riesgo: {{ sub.porcentaje_riesgo }}%"></div>
+      </div>
+      <span class="percentage">{{ sub.porcentaje_presentes }}%</span>
+    </div>
+  </div>
+</div>
+
+   <!-- Botón para mostrar/ocultar matriz -->
+<button class="btn-matrix" (click)="loadMatrix()">Ver matriz de asistencia por estudiante</button>
+
+<div *ngIf="matrixLoading">Cargando matriz...</div>
+<div *ngIf="!matrixLoading && matrixColumns.length && matrixRows.length" class="matrix-container">
+  <h3>Asistencia por estudiante y asignatura (%)</h3>
+  <div class="table-responsive">
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>Estudiante</th>
+          <th *ngFor="let col of matrixColumns">{{ col.nombre }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of matrixRows">
+          <td class="student-name">{{ row.estudiante }}</td>
+          <td *ngFor="let pct of row.asignaturas"
+              [style.backgroundColor]="getColor(pct)"
+              title="Asistencia: {{ pct }}%">
+            {{ pct }}%
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

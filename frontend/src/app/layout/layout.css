@@ -1,0 +1,154 @@
+/* layout.component.css */
+
+/* Layout principal: sidebar fijo + contenido */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #eef2f7;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  background: linear-gradient(145deg, #fefefe 0%, #f1f5f9 100%);
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.02);
+  transition: all 0.2s;
+}
+
+/* Cabecera del sidebar */
+.sidebar-header {
+  padding: 2rem 1.5rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 1.5rem;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.logo .material-symbols-outlined {
+  font-size: 2rem;
+  color: #0369a1;
+}
+.logo h2 {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0c4a6e;
+  margin: 0;
+}
+.subtitle {
+  font-size: 0.7rem;
+  color: #5b6e8c;
+  margin-top: 0.3rem;
+  letter-spacing: 0.3px;
+}
+
+/* Navegación del sidebar */
+.sidebar-nav {
+  flex: 1;
+  padding: 0 1rem;
+    display: flex;
+  flex-direction: column;
+ justify-content: center; 
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.75rem;
+  color: #334155;
+  font-weight: 500;
+  transition: all 0.2s;
+  text-decoration: none;
+  margin: 0.3rem;
+  cursor: pointer;
+}
+.nav-item:hover {
+  background: #e2e8f0;
+  color: #0369a1;
+}
+.nav-item.active {
+  background: #0369a1;
+  color: white;
+}
+.nav-item .material-symbols-outlined {
+  font-size: 1.9rem;
+}
+
+
+/* Pie del sidebar */
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid #e2e8f0;
+  margin-top: auto;
+}
+.logout-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+}
+.logout-btn:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Contenido principal (área donde se cargan las páginas) */
+.main-content {
+  flex: 1;
+  margin-left: 280px;
+  padding: 2rem;
+  min-height: 100vh;
+  background: #eef2f7;
+}
+
+/* Responsive: en pantallas pequeñas, el sidebar se convierte en barra horizontal superior */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 0.5rem;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .sidebar-header {
+    display: none;
+  }
+  .sidebar-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    flex: none;
+  }
+  .sidebar-footer {
+    display: flex;
+    border-top: none;
+    margin-top: 0;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .nav-item {
+    padding: 0.4rem 0.8rem;
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+}
+

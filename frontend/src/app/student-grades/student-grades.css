@@ -1,0 +1,90 @@
+.grades-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0c4a6e;
+  margin-bottom: 0.25rem;
+}
+
+.loading, .error-message, .no-data {
+  text-align: center;
+  padding: 2rem;
+  color: #5b6e8c;
+}
+
+.error-message {
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 0.75rem;
+}
+
+.grades-table-container {
+  overflow-x: auto;
+  background: white;
+  border-radius: 1rem;
+  border: 1px solid #eef2ff;
+}
+
+.grades-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.grades-table th,
+.grades-table td {
+  padding: 1rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #eef2ff;
+}
+
+.grades-table th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: #334155;
+}
+
+.subject {
+  font-weight: 500;
+  color: #0c4a6e;
+}
+
+.average {
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.status-badge.approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.failed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-badge.risk {
+  background: #fff3cd;
+  color: #856404;
+}
+.badge-approved { background: #dcfce7; color: #166534; padding: 0.2rem 0.6rem; border-radius: 2rem; }
+.badge-risk { background: #fff3cd; color: #856404; padding: 0.2rem 0.6rem; border-radius: 2rem; }
+.badge-failed { background: #fee2e2; color: #b91c1c; padding: 0.2rem 0.6rem; border-radius: 2rem; }

@@ -1,0 +1,95 @@
+<div class="task-dashboard">
+  <!-- Cabecera -->
+  <div class="dashboard-header">
+    <div class="title-section">
+      <h1>Gestión de Tareas</h1>
+      <p>Académico / Gestión de Tareas</p>
+    </div>
+    <div class="user-profile">
+      <div class="avatar">DR</div>
+      <div class="user-info">
+        <strong>Dr. Arturo Rivas</strong>
+        <span>Coordinador de Facultad</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra de búsqueda (solo filtra en frontend) -->
+  <div class="search-bar">
+    <input type="text" placeholder="Buscar tarea o estudiante..." [(ngModel)]="searchText" (input)="filterData()">
+  </div>
+
+  <!-- Tarjetas de tareas -->
+  <div class="tasks-cards">
+    <div class="task-card" *ngFor="let tarea of tareasFiltradas">
+      <div class="card-header">
+        <span class="card-category">{{ tarea.categoria }}</span>
+        <span class="card-points">{{ tarea.puntaje }} pts</span>
+      </div>
+      <h3>{{ tarea.titulo }}</h3>
+      <p>{{ tarea.descripcion }}</p>
+      <div class="card-footer">
+        <span class="date">📅 {{ tarea.fechaLimite }}</span>
+        <span class="deliveries">📥 {{ tarea.entregas }} entregas</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-row">
+    <div class="kpi-card large">
+      <div class="kpi-title">TAREAS</div>
+      <div class="kpi-value">{{ kpis.totalEntregas }}/{{ kpis.totalTareas }}</div>
+      <div class="kpi-sub">Entregas recibidas</div>
+    </div>
+    <div class="kpi-card small">
+      <div class="kpi-title">ENTREGADO</div>
+      <div class="kpi-value">{{ kpis.entregado }}</div>
+    </div>
+    <div class="kpi-card small">
+      <div class="kpi-title">TARDE</div>
+      <div class="kpi-value">{{ kpis.tarde }}</div>
+    </div>
+    <div class="kpi-card small">
+      <div class="kpi-title">PENDIENTE</div>
+      <div class="kpi-value">{{ kpis.pendiente }}</div>
+    </div>
+  </div>
+
+  <!-- Tabla de seguimiento -->
+  <div class="table-container">
+    <table class="tracking-table">
+      <thead>
+        <tr>
+          <th>FECHA DE ENVÍO</th>
+          <th>ESTUDIANTE</th>
+          <th>ESTADO</th>
+          <th>ARCHIVO</th>
+          <th>CALIFICACIÓN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let entrega of entregasFiltradas | slice: (page-1)*pageSize : page*pageSize">
+          <td>{{ entrega.fechaEnvio }}</td>
+          <td class="student-cell">
+            <div class="avatar-circle">{{ getInitials(entrega.estudiante) }}</div>
+            <span>{{ entrega.estudiante }}</span>
+          </td>
+          <td><span class="status-badge" [ngClass]="entrega.estado | lowercase">{{ entrega.estado }}</span></td>
+          <td>{{ entrega.archivo || '--' }}</td>
+          <td class="grade-cell">{{ entrega.calificacion || '--' }}</td>
+        </tr>
+        <tr *ngIf="entregasFiltradas.length === 0">
+          <td colspan="5" class="no-data">No hay entregas registradas</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginación -->
+  <div class="pagination-info" *ngIf="entregasFiltradas.length > pageSize">
+    <button (click)="page = page-1" [disabled]="page === 1">Anterior</button>
+    <span>Página {{ page }} de {{ totalPages }}</span>
+    <button (click)="page = page+1" [disabled]="page === totalPages">Siguiente</button>
+  </div>
+</div>

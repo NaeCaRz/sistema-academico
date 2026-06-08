@@ -1,0 +1,178 @@
+<div class="students-dashboard">
+  <!-- Encabezado -->
+  <div class="dashboard-header">
+    <div class="title-section">
+      <h1>Listado de Estudiantes</h1>
+      <p>Gestión de rendimiento y mapas de calor de riesgo preventivo.</p>
+    </div>
+    <button class="btn-new" (click)="openModal()">
+      + Nuevo Estudiante
+    </button>
+  </div>
+
+  <!-- Tarjetas de KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title">TOTAL ESTUDIANTES</div>
+      <div class="kpi-value">{{ totalEstudiantes }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">RIESGO CRÍTICO</div>
+      <div class="kpi-value">{{ estudiantesCriticos }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">GPA PROMEDIO</div>
+      <div class="kpi-value">{{ gpaPromedio }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">ASISTENCIA GLOBAL</div>
+      <div class="kpi-value">{{ asistenciaGlobal }}%</div>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters-bar">
+    <input type="text" placeholder="Buscar por nombre, matrícula..." [(ngModel)]="searchText" (input)="filterStudents()">
+    <select [(ngModel)]="filterRiesgo" (change)="filterStudents()">
+      <option value="">Todos los niveles</option>
+      <option value="BAJO">Bajo</option>
+      <option value="ALERTA">Alerta</option>
+      <option value="CRITICO">Crítico</option>
+    </select>
+    <button class="btn-filter">Filtros Avanzados</button>
+  </div>
+
+  <!-- Tabla de estudiantes -->
+  <div class="table-container">
+    <table class="students-table">
+      <thead>
+        <tr>
+          <th>ESTUDIANTE</th>
+          <th>ID ACADÉMICO</th>
+          <th>GPA ACTUAL</th>
+          <th>ASISTENCIA</th>
+          <th>NIVEL DE RIESGO</th>
+          <th>ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let est of estudiantesFiltrados | slice: (p-1)*itemsPerPage : p*itemsPerPage">
+          <td class="student-info">
+             <div class="avatar-circle">{{ getInitials(est) }}</div>
+          <div class="student-details">
+            <strong>{{ est.nombre }} {{ est.apellidos }}</strong><br>
+            <span>{{ est.carrera?.nombre || 'Sin carrera' }} - {{ est.grupo || 'Sin grupo' }}</span>
+            </div>
+
+          </td>
+          <td>{{ est.matricula }}</td>
+          <td class="gpa">{{ est.gpa | number:'1.1-1' }}</td>
+          <td>
+            <div class="asistencia-bar">
+              <div class="bar"><div class="fill-bar" [style.width.%]="est.asistencia"></div></div>
+              <span>{{ est.asistencia }}%</span>
+            </div>
+          </td>
+          <td>
+            <span class="riesgo-badge" [ngClass]="est.riesgo | lowercase">{{ est.riesgo }}</span>
+          </td>
+          <td class="actions">
+            <button class="icon-btn edit" (click)="openModal(true, est)">✏️</button>
+            <button class="icon-btn delete" (click)="deleteEstudiante(est.id)">🗑️</button>
+          </td>
+        </tr>
+        <tr *ngIf="estudiantesFiltrados.length === 0">
+          <td colspan="6" class="no-data">No hay estudiantes que coincidan</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginación manual -->
+  <div class="pagination-info">
+    <span>
+      Mostrando {{ (p-1)*itemsPerPage + 1 }} - 
+      {{ (p-1)*itemsPerPage + (estudiantesFiltrados | slice: (p-1)*itemsPerPage : p*itemsPerPage).length }} 
+      de {{ estudiantesFiltrados.length }} estudiantes
+    </span>
+    <div class="pagination-controls">
+      <button (click)="cambiarPagina(p-1)" [disabled]="p === 1">Anterior</button>
+      <span>Página {{ p }} de {{ totalPaginas }}</span>
+      <button (click)="cambiarPagina(p+1)" [disabled]="p === totalPaginas">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- Sección inferior: Tendencia de riesgo + Insight IA -->
+  <div class="insight-row">
+    <div class="trend-card">
+      <h3>Tendencia de Riesgo Semanal</h3>
+      <p>Últimos 30 días</p>
+      <div class="trend-chart-placeholder">
+        <div class="fake-chart"></div>
+      </div>
+    </div>
+    <div class="insight-card">
+      <h3>Insight de IA</h3>
+      <p>Se detectó una correlación del 85% entre la insatisfacción a los laboratorios de "Cálculo III" y el aumento de riesgo en el 2do parcial.</p>
+      <div class="factors">
+        <div class="factor-item">
+          <span>Insatisfacción</span>
+          <div class="factor-bar"><div class="fill" style="width: 48%"></div></div>
+          <span>48%</span>
+        </div>
+        <div class="factor-item">
+          <span>Calificaciones Bajas</span>
+          <div class="factor-bar"><div class="fill" style="width: 32%"></div></div>
+          <span>32%</span>
+        </div>
+        <div class="factor-item">
+          <span>Descripción Histórica</span>
+          <div class="factor-bar"><div class="fill" style="width: 20%"></div></div>
+          <span>20%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para crear/editar estudiante (AHORA CON CAMPO RIESGO) -->
+<div *ngIf="showModal" class="modal">
+  <div class="modal-content">
+    <h3>{{ editMode ? 'Editar Estudiante' : 'Nuevo Estudiante' }}</h3>
+    <label>Matrícula *</label>
+    <input [(ngModel)]="formData.matricula" required>
+    <label>Nombre *</label>
+    <input [(ngModel)]="formData.nombre" required>
+    <label>Apellidos *</label>
+    <input [(ngModel)]="formData.apellidos" required>
+    <label>Email *</label>
+    <input type="email" [(ngModel)]="formData.email" required>
+    
+    <label>Carrera</label>
+    <select [(ngModel)]="formData.carrera_id">
+      <option [value]="null">-- Seleccione una carrera --</option>
+      <option *ngFor="let c of carreras" [value]="c.id">{{ c.nombre }}</option>
+    </select>
+    
+    <label>Año de ingreso</label>
+    <input type="number" [(ngModel)]="formData.ano_ingreso">
+    <label>Grupo</label>
+    <input [(ngModel)]="formData.grupo">
+    
+    <!-- NUEVO: Selector de Riesgo -->
+    <label>Nivel de Riesgo</label>
+    <select [(ngModel)]="formData.riesgo">
+      <option value="BAJO">Bajo</option>
+      <option value="ALERTA">Alerta</option>
+      <option value="CRITICO">Crítico</option>
+    </select>
+
+    <label class="checkbox-label">
+      <input type="checkbox" [(ngModel)]="formData.activo"> Activo
+    </label>
+    <div class="modal-actions">
+      <button (click)="saveEstudiante()">Guardar</button>
+      <button (click)="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>

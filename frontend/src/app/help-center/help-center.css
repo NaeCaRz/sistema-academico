@@ -1,0 +1,56 @@
+.help-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.page-header {
+  margin-bottom: 2rem;
+}
+.page-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0c4a6e;
+}
+.faq-section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+.faq-item {
+  background: white;
+  border-radius: 1rem;
+  margin-bottom: 0.8rem;
+  border: 1px solid #eef2ff;
+  overflow: hidden;
+}
+.faq-question {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  cursor: pointer;
+  background: #fafcff;
+  transition: 0.1s;
+}
+.faq-question:hover {
+  background: #f1f5f9;
+}
+.faq-answer {
+  padding: 0 1rem 1rem 3rem;
+  border-top: 1px solid #eef2ff;
+  color: #475569;
+}
+.contact-card {
+  background: rgb(14, 24, 73);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  margin-top: 2rem;
+  text-align: center;
+  color:#eef2ff;
+  border: 1px solid #eef2ff;
+}
+.contact-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.5rem 1rem;
+  color: #82bfe2;
+}

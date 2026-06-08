@@ -1,0 +1,359 @@
+/* Dashboard principal */
+.students-dashboard {
+  padding: 1.5rem;
+  background: #f3f4f6;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.title-section h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.25rem;
+}
+.title-section p {
+  color: #6b7280;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.btn-new {
+  background: #0369a1;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-new:hover { background: #0284c7; }
+
+/* Tarjetas KPI */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.kpi-card {
+  background: white;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.kpi-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #6b7280;
+  letter-spacing: 0.05em;
+}
+.kpi-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 0.25rem;
+}
+
+/* Filtros */
+.filters-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.filters-bar input, .filters-bar select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  background: white;
+  flex: 1;
+  min-width: 180px;
+}
+.btn-filter {
+  background: white;
+  border: 1px solid #d1d5db;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+/* Tabla */
+.table-container {
+  background: white;
+  border-radius: 1rem;
+  overflow-x: auto;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  margin-bottom: 1rem;
+}
+.students-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.students-table th {
+  text-align: left;
+  padding: 1rem;
+  background: #f9fafb;
+  font-weight: 600;
+  color: #374151;
+  border-bottom: 1px solid #e5e7eb;
+}
+.students-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #f3f4f6;
+  vertical-align: middle;
+}
+.student-info strong {
+  font-size: 0.9rem;
+}
+.student-info span {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+.gpa {
+  font-weight: 600;
+  color: #0369a1;
+}
+.asistencia-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.asistencia-bar .bar {
+  width: 60px;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.asistencia-bar .bar div {
+  height: 100%;
+  background: #22c55e;
+  border-radius: 3px;
+}
+.riesgo-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.riesgo-badge.bajo { background: #dcfce7; color: #15803d; }
+.riesgo-badge.alerta { background: #fef9c3; color: #854d0e; }
+.riesgo-badge.critico { background: #fee2e2; color: #b91c1c; }
+
+.actions .icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  margin: 0 0.25rem;
+}
+.actions .edit:hover { color: #0369a1; }
+.actions .delete:hover { color: #b91c1c; }
+
+.pagination-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #4b5563;
+  margin: 1rem 0;
+}
+.pagination-controls ::ng-deep .ngx-pagination li {
+  margin-right: 0.25rem;
+}
+/* Insight row */
+.insight-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.trend-card, .insight-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.trend-card h3, .insight-card h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+.trend-card p, .insight-card p {
+  color: #6b7280;
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+}
+.fake-chart {
+  height: 120px;
+  background: linear-gradient(90deg, #0369a1 0%, #0369a1 40%, #cbd5e1 40%, #cbd5e1 100%);
+  border-radius: 0.5rem;
+  background-size: 20% 100%;
+  background-repeat: no-repeat;
+}
+.factors {
+  margin-top: 1rem;
+}
+.factor-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.factor-item span:first-child {
+  width: 120px;
+  font-size: 0.8rem;
+}
+.factor-bar {
+  flex: 1;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.factor-bar .fill {
+  height: 100%;
+  background: #0369a1;
+  border-radius: 4px;
+}
+
+/* Modal (estilo igual al anterior) */
+.modal {
+  position: fixed;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  width: 450px;
+  max-width: 90%;
+}
+.modal-content label { display: block; margin-top: 0.8rem; }
+.modal-content input, .modal-content select {
+  width: 100%;
+  padding: 0.5rem;
+  margin-top: 0.2rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+}
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.modal-actions button {
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .insight-row { grid-template-columns: 1fr; }
+}
+
+/* Paginación */
+.pagination-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.pagination-controls button {
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.pagination-controls button:hover:not(:disabled) {
+  background: #e5e7eb;
+}
+.pagination-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pagination-controls span {
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+/* Barra de asistencia */
+.asistencia-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.asistencia-bar .bar {
+  width: 70px;
+  height: 6px;
+  background-color: #e5e7eb;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.asistencia-bar .fill-bar {
+  height: 100%;
+  background-color: #22c55e;
+  border-radius: 3px;
+}
+
+/* Avatar circular */
+.avatar-circle {
+  width: 40px;
+  height: 40px;
+  background-color: #0369a1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1rem;
+  color: white;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.student-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.student-details {
+  line-height: 1.4;
+}
+
+/* Tarjetas KPI con fondo azul claro */
+.kpi-card {
+  background: #e0f2fe;  /* azul claro */
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: all 0.2s;
+}
+.kpi-card:hover {
+  background: #bae6fd;
+}

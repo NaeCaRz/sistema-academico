@@ -1,0 +1,142 @@
+<div class="asignaturas-dashboard">
+  <!-- Cabecera -->
+  <div class="dashboard-header">
+    <div class="title-section">
+      <h1>Gestión de Asignaturas</h1>
+      <p>Administra las asignaturas, sus códigos, créditos y carreras</p>
+    </div>
+    <button class="btn-new" (click)="openModal()">
+      + Nueva Asignatura
+    </button>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title">TOTAL ASIGNATURAS</div>
+      <div class="kpi-value">{{ totalAsignaturas }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">CRÉDITOS TOTALES</div>
+      <div class="kpi-value">{{ totalCreditos }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">PROMEDIO CRÉDITOS</div>
+      <div class="kpi-value">{{ promedioCreditos }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">CARRERAS</div>
+      <div class="kpi-value">{{ totalCarreras }}</div>
+    </div>
+  </div>
+
+  <!-- Barra de búsqueda -->
+  <div class="filters-bar">
+    <input type="text" placeholder="Buscar por nombre, código..." [(ngModel)]="searchText" (input)="filterAsignaturas()">
+    <select [(ngModel)]="filterCarreraId" (change)="filterAsignaturas()">
+      <option [value]="null">Todas las carreras</option>
+      <option *ngFor="let c of carreras" [value]="c.id">{{ c.nombre }}</option>
+    </select>
+  </div>
+
+  <!-- Tabla de asignaturas -->
+  <div class="table-container">
+    <table class="asignaturas-table">
+      <thead>
+        <tr>
+          <th>ASIGNATURA</th>
+          <th>CÓDIGO</th>
+          <th>CRÉDITOS</th>
+          <th>CARRERA</th>
+          <th>ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of asignaturasFiltradas | slice: (page-1)*pageSize : page*pageSize">
+          <td class="subject-cell">
+            <div class="subject-icon">📘</div>
+            <div class="subject-details">
+              <strong>{{ a.nombre }}</strong>
+              <span>ID: {{ a.id }}</span>
+            </div>
+          </td>
+          <td class="code">{{ a.codigo }}</td>
+          <td class="creditos">{{ a.creditos }}</td>
+          <td>{{ a.carrera?.nombre || 'Sin carrera' }}</td>
+          <td class="actions">
+            <button class="icon-btn edit" (click)="openModal(true, a)">✏️</button>
+            <button class="icon-btn delete" (click)="deleteAsignatura(a.id)">🗑️</button>
+          </td>
+        </tr>
+        <tr *ngIf="asignaturasFiltradas.length === 0">
+          <td colspan="5" class="no-data">No hay asignaturas que coincidan</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginación -->
+  <div class="pagination-info" *ngIf="asignaturasFiltradas.length > pageSize">
+    <span>Mostrando {{ (page-1)*pageSize + 1 }} - {{ (page-1)*pageSize + (asignaturasFiltradas | slice: (page-1)*pageSize : page*pageSize).length }} de {{ asignaturasFiltradas.length }} asignaturas</span>
+    <div class="pagination-controls">
+      <button (click)="page = page-1" [disabled]="page === 1">Anterior</button>
+      <span>Página {{ page }} de {{ totalPages }}</span>
+      <button (click)="page = page+1" [disabled]="page === totalPages">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- Sección de gráficos / mapa de calor -->
+  <div class="charts-section">
+    <div class="chart-card">
+      <h3>Distribución de Créditos por Carrera</h3>
+      <div class="bar-chart">
+        <div class="bar-item" *ngFor="let item of creditosPorCarrera">
+          <span class="bar-label">{{ item.carrera }}</span>
+          <div class="bar-container">
+            <div class="bar-fill" [style.width.%]="item.porcentaje"></div>
+          </div>
+          <span class="bar-value">{{ item.creditos }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Mapa de Calor: Aprobación por Asignatura (Mock)</h3>
+      <div class="heatmap-table">
+        <div class="heatmap-row header">
+          <span>Asignatura</span>
+          <span>2023-1</span>
+          <span>2023-2</span>
+          <span>2024-1</span>
+        </div>
+        <div class="heatmap-row" *ngFor="let item of heatmapData">
+          <span>{{ item.asignatura }}</span>
+          <span class="heat-cell" [ngClass]="getHeatClass(item.a2023_1)">{{ item.a2023_1 }}%</span>
+          <span class="heat-cell" [ngClass]="getHeatClass(item.a2023_2)">{{ item.a2023_2 }}%</span>
+          <span class="heat-cell" [ngClass]="getHeatClass(item.a2024_1)">{{ item.a2024_1 }}%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal (conserva la funcionalidad) -->
+<div *ngIf="showModal" class="modal">
+  <div class="modal-content">
+    <h3>{{ editMode ? 'Editar Asignatura' : 'Nueva Asignatura' }}</h3>
+    <label>Código *</label>
+    <input [(ngModel)]="formData.codigo" required>
+    <label>Nombre *</label>
+    <input [(ngModel)]="formData.nombre" required>
+    <label>Créditos</label>
+    <input type="number" [(ngModel)]="formData.creditos" required>
+    <label>Carrera</label>
+    <select [(ngModel)]="formData.carrera_id">
+      <option [value]="null">-- Seleccione --</option>
+      <option *ngFor="let c of carreras" [value]="c.id">{{ c.nombre }}</option>
+    </select>
+    <div class="modal-actions">
+      <button (click)="saveAsignatura()">Guardar</button>
+      <button (click)="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>

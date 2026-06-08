@@ -1,0 +1,268 @@
+/* Estos son los mismos estilos que tenías en el <style>, pero sin el selector 'body' */
+/* Se añade un contenedor .login-wrapper para centrar la tarjeta y dar fondo */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.login-wrapper {
+  background: #b5becb;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.container {
+  max-width: 1200px;
+  width: 100%;
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255,255,255,0.5) inset;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  transition: transform 0.2s;
+}
+
+.left-panel {
+  background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
+  padding: 2.5rem;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 0;
+}
+
+.left-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(#0284c7 0.8px, transparent 0.8px);
+  background-size: 20px 20px;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.brand, .left-panel h2, .description, .features {
+  position: relative;
+  z-index: 1;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.brand .material-symbols-outlined {
+  font-size: 2rem;
+  color: #0369a1;
+}
+
+.brand h1 {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0369a1;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.left-panel h2 {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+  color: #0c4a6e;
+}
+
+.description {
+  color: #1e293b;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+}
+
+.features {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.feature-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(4px);
+  border-radius: 1rem;
+  padding: 1.2rem;
+  border: 1px solid rgba(2, 84, 121, 0.2);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.feature-card .material-symbols-outlined {
+  font-size: 1.8rem;
+  color: #0369a1;
+  margin-bottom: 0.75rem;
+}
+
+.feature-card h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #075985;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.feature-card p {
+  font-size: 0.85rem;
+  color: #334155;
+  line-height: 1.4;
+}
+
+.right-panel {
+  padding: 2.5rem;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: -4px 0 12px -8px rgba(0,0,0,0.1);
+}
+
+.right-panel h3 {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+.welcome-text {
+  color: #5b6e8c;
+  margin-bottom: 2rem;
+  font-size: 0.9rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #5b6e8c;
+  margin-bottom: 0.4rem;
+}
+
+.forgot-link {
+  font-size: 0.7rem;
+  text-transform: none;
+  color: #0369a1;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.forgot-link:hover {
+  text-decoration: underline;
+}
+
+input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+  transition: 0.2s;
+  font-family: 'Inter', sans-serif;
+  background: #fefefe;
+}
+
+input:focus {
+  outline: none;
+  border-color: #0369a1;
+  box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.1);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0 1.8rem;
+}
+
+.checkbox-group input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #0369a1;
+}
+
+.checkbox-group label {
+  text-transform: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #334155;
+  margin: 0;
+}
+
+button {
+  width: 100%;
+  background: #0369a1;
+  color: white;
+  border: none;
+  padding: 0.85rem;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+button:hover {
+  background: #0284c7;
+  transform: scale(0.98);
+}
+
+.error-message {
+  color: #b91c1c;
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 800px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .left-panel {
+    border-bottom: 1px solid rgba(2, 84, 121, 0.2);
+  }
+  .right-panel {
+    box-shadow: none;
+  }
+}

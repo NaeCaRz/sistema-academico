@@ -1,0 +1,35 @@
+<div class="grades-container">
+  <div class="page-header">
+    <h1>Mis Calificaciones</h1>
+  </div>
+
+  <div *ngIf="loading">Cargando calificaciones...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <div *ngIf="!loading && !error && grades.length > 0">
+    <table class="grades-table">
+      <thead>
+        <tr><th>Materia</th><th>Nota</th><th>Estado</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let grade of grades">
+          <td>{{ grade.asignatura?.nombre || 'Sin materia' }}</td>
+          <td>{{ grade.nota }}</td>
+          <td>
+            <span [ngClass]="{
+              'badge-approved': grade.nota >= 70,
+              'badge-risk': grade.nota >= 60 && grade.nota < 70,
+              'badge-failed': grade.nota < 60
+            }">
+              {{ grade.nota >= 70 ? 'APROBADO' : (grade.nota >= 60 ? 'RIESGO' : 'REPROBANDO') }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && !error && grades.length === 0">
+    No hay calificaciones registradas.
+  </div>
+</div>

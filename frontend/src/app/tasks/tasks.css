@@ -1,0 +1,235 @@
+.task-dashboard {
+  padding: 1.5rem;
+  background: #f3f4f6;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.title-section h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
+  color: #111827;
+}
+.title-section p {
+  margin: 0;
+  color: #6b7280;
+}
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.avatar {
+  width: 48px;
+  height: 48px;
+  background: #0369a1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: white;
+  font-size: 1.2rem;
+}
+.user-info strong {
+  display: block;
+  font-size: 0.9rem;
+}
+.user-info span {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* Search bar */
+.search-bar {
+  margin-bottom: 1.5rem;
+}
+.search-bar input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #d1d5db;
+  background: white;
+  font-size: 0.9rem;
+}
+.search-bar input:focus {
+  outline: none;
+  border-color: #0369a1;
+}
+
+/* Tasks cards */
+.tasks-cards {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+.task-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1rem;
+  width: 280px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+.card-category {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 0.2rem 0.5rem;
+  border-radius: 1rem;
+}
+.card-points {
+  font-weight: 700;
+  color: #111827;
+}
+.task-card h3 {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+.task-card p {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+}
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* KPI row */
+.kpi-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.kpi-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.kpi-card.large {
+  flex: 2;
+  background: linear-gradient(135deg, #0369a1, #0284c7);
+  color: white;
+}
+.kpi-card.small {
+  flex: 1;
+}
+.kpi-title {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.kpi-value {
+  font-size: 2rem;
+  font-weight: 700;
+}
+.kpi-sub {
+  font-size: 0.7rem;
+  opacity: 0.9;
+}
+
+/* Table */
+.table-container {
+  background: white;
+  border-radius: 1rem;
+  overflow-x: auto;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.tracking-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tracking-table th {
+  text-align: left;
+  padding: 1rem;
+  background: #f9fafb;
+  font-weight: 600;
+  color: #1e293b;
+  border-bottom: 1px solid #e5e7eb;
+}
+.tracking-table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #f3f4f6;
+  vertical-align: middle;
+}
+.student-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.avatar-circle {
+  width: 32px;
+  height: 32px;
+  background: #cbd5e1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.8rem;
+  color: #111827;
+}
+.status-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.status-badge.entregado {
+  background: #dcfce7;
+  color: #15803d;
+}
+.status-badge.tarde {
+  background: #fef9c3;
+  color: #854d0e;
+}
+.status-badge.pendiente {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+.grade-cell {
+  font-weight: 600;
+}
+.no-data {
+  text-align: center;
+  padding: 2rem;
+  color: #6b7280;
+}
+.pagination-info {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1rem;
+  align-items: center;
+}
+.pagination-info button {
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  cursor: pointer;
+}
+.pagination-info button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

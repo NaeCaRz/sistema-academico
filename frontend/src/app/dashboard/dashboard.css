@@ -1,0 +1,345 @@
+v/* Estructura principal del dashboard */
+.dashboard-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.dashboard-header {
+  margin-bottom: 2rem;
+}
+.dashboard-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0c4a6e;
+}
+.dashboard-header p {
+  color: #5b6e8c;
+  font-size: 0.95rem;
+}
+
+/* Tarjetas KPI (usadas por todos los roles) */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.kpi-card {
+  background: white;
+  border-radius: 1.25rem;
+  padding: 1.2rem;
+  box-shadow: 0 8px 20px -6px rgba(0,0,0,0.05);
+  border: 1px solid #eef2ff;
+  transition: transform 0.1s;
+}
+.kpi-card:hover {
+  transform: translateY(-3px);
+}
+.kpi-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #475569;
+}
+.kpi-value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+  color: #0c4a6e;
+}
+.kpi-trend {
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.trend-up { color: #15803d; }
+
+/* Gráficos dobles (solo admin) */
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.chart-card {
+  background: white;
+  border-radius: 1.25rem;
+  padding: 1.2rem;
+  border: 1px solid #eef2ff;
+}
+.chart-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Barras de distribución */
+.dist-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.bar-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.bar-label {
+  width: 60px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.bar-bg {
+  flex: 1;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 10px;
+}
+.fill-0-5 { width: 18%; background: #ef4444; }
+.fill-6-7 { width: 22%; background: #f97316; }
+.fill-8-9 { width: 35%; background: #eab308; }
+.fill-10 { width: 25%; background: #22c55e; }
+
+.legend {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 0.7rem;
+}
+.legend span { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 4px; }
+
+/* Tendencia riesgo */
+.risk-trend {
+  background: #fef9e3;
+  padding: 1rem;
+  border-radius: 1rem;
+  margin: 1rem 0;
+}
+.risk-percent {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #b91c1c;
+}
+.trend-note {
+  font-size: 0.75rem;
+  color: #475569;
+  margin-top: 0.5rem;
+}
+
+/* Tabla de alertas */
+.alerts-table {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+th, td {
+  padding: 0.85rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+th {
+  font-weight: 600;
+  color: #334155;
+}
+.badge-low {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.action-icon {
+  cursor: pointer;
+  color: #0369a1;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .charts-row {
+    grid-template-columns: 1fr;
+  }
+  .kpi-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Estilos para el dashboard de profesor */
+.kpi-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  background: #e0f2fe;
+  border-radius: 1rem;
+  margin-bottom: 0.5rem;
+}
+.kpi-icon .material-symbols-outlined {
+  font-size: 2rem;
+  color: #0369a1;
+}
+.kpi-content {
+  flex: 1;
+}
+.kpi-trend.positive {
+  color: #15803d;
+}
+
+.attendance-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.att-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.att-bar-item span:first-child {
+  width: 100px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.att-bar-item .bar-bg {
+  flex: 1;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+}
+.att-bar-item .bar-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+.att-bar-item span:last-child {
+  width: 40px;
+  text-align: right;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.alert-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.alert-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #eef2ff;
+}
+.alert-list li .material-symbols-outlined {
+  font-size: 1.2rem;
+  color: #0369a1;
+}
+
+.courses-table-container {
+  overflow-x: auto;
+}
+.courses-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.courses-table th, .courses-table td {
+  padding: 0.7rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #eef2ff;
+}
+.courses-table th {
+  background: #f8fafc;
+  font-weight: 600;
+}
+
+/* Badges de estado para calificaciones */
+.badge-approved {
+  background: #dcfce7;
+  color: #166534;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.badge-risk {
+  background: #fff3cd;
+  color: #856404;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* Resumen de asistencia */
+.attendance-summary {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  margin: 1rem 0;
+}
+.attendance-count {
+  font-size: 2rem;
+  font-weight: 700;
+}
+.attendance-count.present { color: #15803d; }
+.attendance-count.absent { color: #b91c1c; }
+.attendance-count.late { color: #d97706; }
+.total-days {
+  font-size: 0.8rem;
+  color: #5b6e8c;
+  text-align: center;
+}
+
+/* Lista de tareas pendientes */
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+.task-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eef2ff;
+  font-size: 0.85rem;
+}
+.task-date {
+  color: #0369a1;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+/* Observaciones */
+.observation-item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #eef2ff;
+}
+.obs-date {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #0369a1;
+}
+.obs-title {
+  font-weight: 600;
+  margin: 0.2rem 0;
+}
+.obs-teacher {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+.obs-desc {
+  font-size: 0.8rem;
+  color: #334155;
+  margin-top: 0.2rem;
+}

@@ -1,0 +1,155 @@
+<div class="parametros-container">
+  <!-- Cabecera -->
+  <header class="page-header">
+    <h2>Umbrales y Alertas de Riesgo</h2>
+    <p>Defina los parámetros de detección temprana y escalamiento institucional.</p>
+  </header>
+
+  <div class="bento-grid">
+    <!-- Definición de Parámetros -->
+    <section class="card parametros-card">
+      <div class="card-header">
+        <div class="title-icon">
+          <span class="material-symbols-outlined">gpp_maybe</span>
+          <h3>Definición de Parámetros</h3>
+        </div>
+        <button class="btn-save" (click)="guardarCambios()">
+          <span class="material-symbols-outlined">save</span> Guardar Cambios
+        </button>
+      </div>
+
+      <div class="params-content">
+        <!-- Parámetros de Calificación -->
+        <div class="param-group">
+          <h4><span class="material-symbols-outlined">analytics</span> Parámetros de Calificación</h4>
+          <div class="param-row">
+            <label>Nota Mínima de Aprobación</label>
+            <div class="param-input">
+              <input type="number" [(ngModel)]="parametros.notaMinimaAprobacion">
+              <span>/ 100</span>
+            </div>
+          </div>
+          <div class="param-subgroup">
+            <span>Parciales</span>
+            <input type="number" [(ngModel)]="parametros.pesoParciales">%
+            <span>Quizzes</span>
+            <input type="number" [(ngModel)]="parametros.pesoQuices">%
+            <span>Proyecto</span>
+            <input type="number" [(ngModel)]="parametros.pesoProyecto">%
+          </div>
+        </div>
+
+        <!-- Umbrales de Rendimiento -->
+        <div class="param-group">
+          <h4><span class="material-symbols-outlined">grade</span> Umbrales de Rendimiento (GPA)</h4>
+          <div class="param-row">
+            <label>🔴 ALERTA ROJA (Riesgo Crítico)</label>
+            <div class="param-input">
+              <input type="number" class="error-input" [(ngModel)]="parametros.umbralRojo">
+              <span>/ 100</span>
+            </div>
+            <small>Dispara intervención inmediata por tutoría.</small>
+          </div>
+          <div class="param-row">
+            <label>🟡 ALERTA AMARILLA (Riesgo Moderado)</label>
+            <div class="param-input">
+              <input type="number" class="warning-input" [(ngModel)]="parametros.umbralAmarillo">
+              <span>/ 100</span>
+            </div>
+            <small>Notifica al estudiante sobre su estado académico.</small>
+          </div>
+        </div>
+
+        <!-- Parámetros de Asistencia -->
+        <div class="param-group">
+          <h4><span class="material-symbols-outlined">event_busy</span> Parámetros de Asistencia</h4>
+          <div class="param-row">
+            <label>Porcentaje para Alerta Roja (Faltas Críticas)</label>
+            <div class="param-input">
+              <input type="number" class="error-input" [(ngModel)]="parametros.asistenciaUmbralRojo">
+              <span>%</span>
+            </div>
+          </div>
+          <div class="param-row">
+            <label>Porcentaje para Alerta Amarilla (Inasistencias)</label>
+            <div class="param-input">
+              <input type="number" class="warning-input" [(ngModel)]="parametros.asistenciaUmbralAmarillo">
+              <span>%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Escalamiento -->
+    <section class="card escalamiento-card">
+      <div class="title-icon">
+        <span class="material-symbols-outlined">trending_up</span>
+        <h3>Escalamiento</h3>
+      </div>
+      <p>Defina el tiempo de espera antes de que una alerta sea escalada a la decanatura.</p>
+      <div class="escalamiento-item">
+        <label>Nivel 1 → Nivel 2</label>
+        <div class="range-control">
+          <input type="range" min="1" max="15" [(ngModel)]="escalamiento.nivel1a2">
+          <span class="badge">{{ escalamiento.nivel1a2 }} Días</span>
+        </div>
+      </div>
+      <div class="escalamiento-item">
+        <label>Nivel 2 → Rectoría</label>
+        <div class="range-control">
+          <input type="range" min="1" max="15" [(ngModel)]="escalamiento.nivel2aRectoria">
+          <span class="badge">{{ escalamiento.nivel2aRectoria }} Días</span>
+        </div>
+      </div>
+      <div class="info-box">
+        <span class="material-symbols-outlined">info</span>
+        Las alertas críticas (Rojas) se escalan automáticamente en 24h si no hay acuse de recibo.
+      </div>
+    </section>
+
+    <!-- Gestión de Canales -->
+    <section class="card canales-card">
+      <div class="title-icon">
+        <span class="material-symbols-outlined">notifications_active</span>
+        <h3>Gestión de Canales</h3>
+      </div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr><th>ROL / CANAL</th><th>EMAIL</th><th>SISTEMA</th><th>PUSH</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let rol of rolesCanales">
+              <td>{{ rol.nombre }}</td>
+              <td class="checkbox-cell"><input type="checkbox" [(ngModel)]="rol.email"></td>
+              <td class="checkbox-cell"><input type="checkbox" [(ngModel)]="rol.sistema"></td>
+              <td class="checkbox-cell"><input type="checkbox" [(ngModel)]="rol.push"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Historial de Cambios -->
+    <section class="card historial-card">
+      <div class="title-icon">
+        <span class="material-symbols-outlined">history</span>
+        <h3>Historial de Cambios</h3>
+      </div>
+      <div class="historial-list">
+        <div class="historial-item" *ngFor="let item of historial">
+          <div class="historial-icon">
+            <span class="material-symbols-outlined">{{ item.icon || 'person' }}</span>
+          </div>
+          <div class="historial-details">
+            <p class="historial-title">{{ item.descripcion }}</p>
+            <p class="historial-meta">Por: {{ item.autor }} • {{ item.fecha | date:'dd MMM yyyy, HH:mm' }}</p>
+            <div *ngIf="item.valores" class="historial-valores">{{ item.valores }}</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn-link" (click)="verHistorialCompleto()">Ver registro completo →</button>
+    </section>
+  </div>
+</div>

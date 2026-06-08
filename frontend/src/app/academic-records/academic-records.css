@@ -1,0 +1,196 @@
+.records-container {
+  padding: 1rem;
+}
+
+/* Encabezados */
+.subject-header {
+  margin-bottom: 1rem;
+}
+.subject-title h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+.subject-details {
+  display: flex;
+  gap: 1.5rem;
+  background: white;
+  padding: 0.8rem 1.2rem;
+  border-radius: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid #eef2ff;
+}
+
+/* Filtros */
+.filters-card {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  background: white;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid #eef2ff;
+}
+.filter-group {
+  flex: 1;
+}
+.filter-group label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #5b6e8c;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+.filter-group select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  background: white;
+}
+
+/* KPIs */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.kpi-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1rem;
+  border: 1px solid #eef2ff;
+}
+.kpi-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #64748b;
+}
+.kpi-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0369a1;
+}
+.trend-badge {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 0.1rem 0.5rem;
+  border-radius: 1rem;
+  font-size: 0.7rem;
+}
+.alert-critica {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2rem;
+  font-size: 0.7rem;
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+/* Tabla */
+.table-container {
+  overflow-x: auto;
+  background: white;
+  border-radius: 1rem;
+  border: 1px solid #eef2ff;
+  margin-top: 1rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+th, td {
+  padding: 0.8rem 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+th {
+  background: #f8fafc;
+  font-weight: 600;
+}
+.student-info {
+  font-weight: 500;
+}
+.student-name {
+  font-weight: 700;
+  color: #0c4a6e;
+}
+.student-id {
+  font-size: 0.7rem;
+  color: #5b6e8c;
+}
+.grade-input {
+  width: 80px;
+  padding: 0.3rem;
+  text-align: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.3rem;
+}
+.save-btn {
+  background: #0369a1;
+  color: white;
+  border: none;
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.save-btn:hover {
+  background: #0284c7;
+}
+.promedio-cell {
+  font-weight: 700;
+  color: #0369a1;
+}
+
+/* Mensajes */
+.loading-message, .error-message, .no-data {
+  text-align: center;
+  padding: 2rem;
+}
+.error-message {
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 0.5rem;
+}
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  align-items: center;
+}
+.pagination button {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  background: white;
+  border-radius: 0.3rem;
+  cursor: pointer;
+}
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pagination-info {
+  text-align: center;
+  font-size: 0.8rem;
+  color: #475569;
+  margin-top: 0.5rem;
+}
+/* Responsive */
+@media (max-width: 700px) {
+  .filters-card {
+    flex-direction: column;
+  }
+  .grade-input {
+    width: 60px;
+  }
+  .save-btn {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.7rem;
+  }
+}

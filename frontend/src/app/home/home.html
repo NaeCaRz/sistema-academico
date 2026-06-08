@@ -1,0 +1,205 @@
+<!-- Hero / Inicio -->
+<div class="landing-fullscreen" id="inicio">
+  <!-- Barra de navegación -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-highlight">Academic</span> Management
+    </div>
+    <div class="nav-links">
+      <a href="javascript:void(0)" (click)="scrollTo('inicio')" class="active">Inicio</a>
+      <a href="javascript:void(0)" (click)="scrollTo('modulos')">Módulos</a>
+      <a href="javascript:void(0)" (click)="scrollTo('analitica')">Analítica</a>
+      <a href="javascript:void(0)" (click)="scrollTo('contacto')">Contacto</a>
+    </div>
+  </nav>
+
+  <div class="hero-overlay">
+    <div class="hero-badge">
+      <span class="badge">PLATAFORMA INSTITUCIONAL 4.0</span>
+    </div>
+    <h1>Transforma la Gestión Académica con Datos en Tiempo Real</h1>
+    <p class="hero-description">
+      Optimiza el seguimiento estudiantil, detecta riesgos de forma temprana y automatiza la administración de tu institución con una suite integrada de herramientas analíticas.
+    </p>
+    <div class="hero-buttons">
+      <a routerLink="/dashboard" class="btn btn-primary">Explorar Dashboard</a>
+      <a href="#" class="btn btn-secondary">Agendar Demo</a>
+    </div>
+  </div>
+</div>
+
+<!-- Módulos Core -->
+<div class="modules-section" id="modulos">
+  <div class="modules-header">
+    <h2>Módulos Core</h2>
+    <p>Gestión integral de los pilares fundamentales de la experiencia educativa en una sola interfaz.</p>
+  </div>
+  <div class="modules-grid">
+    <div class="module-card">
+      <div class="module-icon">
+        <span class="material-symbols-outlined">grade</span>
+      </div>
+      <h3>Gestión de Calificaciones</h3>
+      <p>Cálculo automático de promedios, ponderaciones configurables y reportes inmediatos para padres y alumnos.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">
+        <span class="material-symbols-outlined">event_available</span>
+      </div>
+      <h3>Control de Asistencia</h3>
+      <p>Registro digital en tiempo real con alertas automáticas de inasistencias recurrentes por materia o profesor.</p>
+    </div>
+    <div class="module-card">
+      <div class="module-icon">
+        <span class="material-symbols-outlined">assignment_turned_in</span>
+      </div>
+      <h3>Asignación de Tareas</h3>
+      <p>Ecosistema colaborativo para la entrega de trabajos, rúbricas digitales y feedback estructurado entre pares.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Analítica Avanzada -->
+<div class="analytics-section" id="analitica">
+  <div class="analytics-header">
+    <h2>Analítica Avanzada & Risk Mgmt</h2>
+    <p>Utilizamos modelos predictivos para identificar patrones de éxito y áreas de intervención necesaria.</p>
+  </div>
+  <div class="analytics-grid">
+    <!-- Indicadores de Riesgo -->
+    <div class="analytics-card risk-card">
+      <div class="card-badge critical">CRÍTICO</div>
+      <h3>Indicadores de Riesgo</h3>
+      <p>Detección temprana de deserción escolar basada en 15 variables académicas y conductuales.</p>
+      <div class="risk-indicators">
+        <div class="risk-item high">Riesgo Alto</div>
+        <div class="risk-item medium">Riesgo Medio</div>
+      </div>
+    </div>
+
+    <!-- Heatmaps de Aula -->
+    <div class="analytics-card">
+      <div class="card-icon">
+        <span class="material-symbols-outlined">grid_3x3</span>
+      </div>
+      <h3>Heatmaps de Aula</h3>
+      <p>Visualiza geográficamente el compromiso y participación en el aula física o virtual.</p>
+      <div class="heatmap-grid">
+        <div class="heatmap-cell" data-intensity="9"></div>
+        <div class="heatmap-cell" data-intensity="4"></div>
+        <div class="heatmap-cell" data-intensity="7"></div>
+        <div class="heatmap-cell" data-intensity="2"></div>
+        <div class="heatmap-cell" data-intensity="8"></div>
+        <div class="heatmap-cell" data-intensity="6"></div>
+        <div class="heatmap-cell" data-intensity="5"></div>
+        <div class="heatmap-cell" data-intensity="9"></div>
+        <div class="heatmap-cell" data-intensity="3"></div>
+        <div class="heatmap-cell" data-intensity="7"></div>
+        <div class="heatmap-cell" data-intensity="8"></div>
+        <div class="heatmap-cell" data-intensity="5"></div>
+        <div class="heatmap-cell" data-intensity="6"></div>
+        <div class="heatmap-cell" data-intensity="4"></div>
+        <div class="heatmap-cell" data-intensity="9"></div>
+        <div class="heatmap-cell" data-intensity="7"></div>
+        <div class="heatmap-cell" data-intensity="8"></div>
+        <div class="heatmap-cell" data-intensity="6"></div>
+        <div class="heatmap-cell" data-intensity="5"></div>
+        <div class="heatmap-cell" data-intensity="9"></div>
+      </div>
+      <div class="heatmap-legend">
+        <span>Baja participación</span>
+        <div class="gradient-bar"></div>
+        <span>Alta participación</span>
+      </div>
+    </div>
+
+    <!-- Tendencias de Rendimiento -->
+    <div class="analytics-card">
+      <div class="card-icon">
+        <span class="material-symbols-outlined">trending_up</span>
+      </div>
+      <h3>Tendencias de Rendimiento</h3>
+      <p>Proyección de resultados finales basada en el desempeño histórico del período actual.</p>
+      <div class="trend-chart">
+        <div class="chart-bars">
+          <div class="bar" style="height: 45px;"><span>Ene</span></div>
+          <div class="bar" style="height: 60px;"><span>Feb</span></div>
+          <div class="bar" style="height: 55px;"><span>Mar</span></div>
+          <div class="bar" style="height: 70px;"><span>Abr</span></div>
+          <div class="bar" style="height: 65px;"><span>May</span></div>
+          <div class="bar projected" style="height: 85px;"><span>Jun</span></div>
+        </div>
+        <div class="trend-line"></div>
+        <div class="trend-label">Proyección: +12%</div>
+      </div>
+    </div>
+
+    <!-- Generador de Reportes (full-width) -->
+    <div class="analytics-card full-width">
+      <div class="card-icon">
+        <span class="material-symbols-outlined">description</span>
+      </div>
+      <h3>Generador de Reportes a Medida</h3>
+      <p>Exporta datos en PDF, Excel o CSV con filtros inteligentes para juntas directivas.</p>
+      <button class="btn-report" (click)="verReportes()">VER TODOS LOS REPORTES</button>
+    </div>
+  </div>
+</div>
+
+<!-- CTA (¿Listo para elevar el estándar académico?) -->
+<div class="cta-final">
+  <div class="cta-content-final">
+    <h2>¿Listo para elevar el estándar académico?</h2>
+    <p>Únete a más de 500 instituciones...</p>
+    <div class="cta-buttons">
+      <a routerLink="/dashboard" class="btn-primary">Explorar Dashboard</a>
+      <a href="#" class="btn-secondary">Hablar con un Experto</a>
+    </div>
+  </div>
+</div>
+
+<!-- Footer (contacto) -->
+<footer class="site-footer" id="contacto">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <h2>SGA Academic</h2>
+      <p>Liderando la innovación tecnológica en la gestión educativa institucional.</p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-column">
+        <h4>PRODUCTO</h4>
+        <ul>
+          <li><a href="#">Dashboard Principal</a></li>
+          <li><a href="#">Módulo de Riesgo</a></li>
+          <li><a href="#">App para Padres</a></li>
+          <li><a href="#">API para IT</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>RECURSOS</h4>
+        <ul>
+          <li><a href="#">Centro de Ayuda</a></li>
+          <li><a href="#">Webinars</a></li>
+          <li><a href="#">Blog de Educación</a></li>
+          <li><a href="#">Soporte 24/7</a></li>
+        </ul>
+      </div>
+      <div class="footer-column subscribe">
+        <h4>SUSCRÍBETE</h4>
+        <p>Recibe las últimas tendencias en EdTech.</p>
+        <div class="subscribe-form">
+          <input type="email" placeholder="Email institucional">
+          <button>OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 SGA ACADEMIC. TODOS LOS DERECHOS RESERVADOS.</p>
+    <div class="footer-legal">
+      <a href="#">PRIVACIDAD</a> | <a href="#">TÉRMINOS</a> | <a href="#">COOKIES</a>
+    </div>
+  </div>
+</footer>

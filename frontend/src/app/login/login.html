@@ -1,0 +1,57 @@
+<div class="login-wrapper">
+  <div class="container">
+    <!-- Lado izquierdo -->
+    <div class="left-panel">
+      <div>
+        <div class="brand">
+          <span class="material-symbols-outlined">school</span>
+          <h1>Universidad de las Ciencias Informáticas</h1>
+        </div>
+        <h2>Gestión Educativa Inteligente</h2>
+        <p class="description">
+          Optimice la administración institucional con nuestra plataforma integrada de registros académicos y financieros.
+        </p>
+      </div>
+      <div class="features">
+        <div class="feature-card">
+          <span class="material-symbols-outlined">security</span>
+          <h3>ACCESO SEGURO</h3>
+          <p>Encriptación de nivel bancario para la protección de datos sensibles.</p>
+        </div>
+        <div class="feature-card">
+          <span class="material-symbols-outlined">analytics</span>
+          <h3>REPORTES EN VIVO</h3>
+          <p>Visualización de métricas académicas en tiempo real para directivos.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lado derecho: formulario -->
+    <div class="right-panel">
+      <h3>Portal de Acceso</h3>
+      <p class="welcome-text">Bienvenido de nuevo. Ingrese sus credenciales para continuar.</p>
+      <form (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>NOMBRE DE USUARIO</label>
+          <input type="text" [(ngModel)]="username" name="username" placeholder="ej: j.perez" required>
+        </div>
+        <div class="form-group">
+          <label>
+            <span>CONTRASEÑA</span>
+            <a href="#" class="forgot-link">¿Olvidó su contraseña?</a>
+          </label>
+          <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" required>
+        </div>
+        <div class="checkbox-group">
+          <input type="checkbox" id="remember">
+          <label for="remember">Recordarme</label>
+        </div>
+        <button type="submit">
+          Iniciar Sesión
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </form>
+      <div *ngIf="error" class="error-message">{{ error }}</div>
+    </div>
+  </div>
+</div>

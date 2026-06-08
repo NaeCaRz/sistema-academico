@@ -1,0 +1,81 @@
+import random
+from django.core.management.base import BaseCommand
+from django.utils import timezone
+from academia.models import Estudiante, Observacion, User
+from datetime import date, timedelta, datetime
+
+
+class Command(BaseCommand):
+    help = 'Genera observaciones aleatorias para estudiantes existentes'
+
+    def handle(self, *args, **options):
+        estudiantes = Estudiante.objects.all()
+        if not estudiantes:
+            self.stdout.write(self.style.ERROR('No hay estudiantes en la base de datos.'))
+            return
+
+        # Obtener algunos docentes (profesores o admins)
+        docentes = User.objects.filter(role__in=['teacher', 'admin'])
+        if not docentes:
+            self.stdout.write(self.style.WARNING('No se encontraron docentes. Las observaciones quedarán sin docente asignado.'))
+
+        categorias = ['ACADEMICA', 'ASISTENCIA', 'CONVIVENCIA']
+        riesgos = ['BAJO', 'MEDIO', 'CRITICO']
+        
+        # Frases predefinidas para descripciones
+        descripciones = {
+            'ACADEMICA': [
+                "Muestra gran interés en los temas, participa activamente.",
+                "Bajo rendimiento en evaluaciones recientes, necesita refuerzo.",
+                "Excelente capacidad de análisis, resuelve problemas complejos.",
+                "No presenta tareas a tiempo, afecta su calificación.",
+                "Mejora notable en comprensión de conceptos."
+            ],
+            'ASISTENCIA': [
+                "Inasistencia injustificada a varias clases.",
+                "Llega tarde recurrentemente, afecta su aprovechamiento.",
+                "Asistencia perfecta durante el período.",
+                "Faltas justificadas por problemas de salud.",
+                "Ausente sin aviso previo."
+            ],
+            'CONVIVENCIA': [
+                "Distrae a sus compañeros durante la clase.",
+                "Muestra respeto y compañerismo con el grupo.",
+                "Actitud disruptiva, requiere llamado de atención.",
+                "Participa en actividades colaborativas con entusiasmo.",
+                "Problemas de comunicación con sus pares."
+            ]
+        }
+
+        created = 0
+        fecha_inicio = date.today() - timedelta(days=90)
+        fecha_fin = date.today()
+
+        for estudiante in estudiantes:
+            # Decidir si el estudiante recibe observaciones (70% de los estudiantes)
+            if random.random() > 0.7:
+                continue
+            num_obs = random.randint(1, 4)
+            for _ in range(num_obs):
+                categoria = random.choice(categorias)
+                riesgo = random.choices(riesgos, weights=[0.5, 0.3, 0.2])[0]  # más BAJO que CRITICO
+                descripcion = random.choice(descripciones[categoria])
+                # Fecha aleatoria en los últimos 90 días
+                fecha_obs = timezone.make_aware(
+                    datetime.combine(
+                        fecha_inicio + timedelta(days=random.randint(0, (fecha_fin - fecha_inicio).days)),
+                        datetime.min.time()
+                    )
+                )
+                docente = random.choice(docentes) if docentes and random.random() > 0.3 else None
+                Observacion.objects.create(
+                    estudiante=estudiante,
+                    docente=docente,
+                    fecha=fecha_obs,
+                    categoria=categoria,
+                    descripcion=descripcion,
+                    riesgo=riesgo
+                )
+                created += 1
+
+        self.stdout.write(self.style.SUCCESS(f'Se crearon {created} observaciones.'))

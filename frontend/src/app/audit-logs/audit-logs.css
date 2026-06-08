@@ -1,0 +1,33 @@
+.placeholder-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  padding: 2rem;
+}
+.placeholder-card {
+  background: white;
+  border-radius: 1rem;
+  padding: 2rem;
+  text-align: center;
+  max-width: 500px;
+  border: 1px solid #eef2ff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+.placeholder-card h1 {
+  font-size: 1.5rem;
+  color: #0c4a6e;
+  margin-bottom: 1rem;
+}
+.placeholder-card p {
+  color: #475569;
+  margin-bottom: 1.5rem;
+}
+.btn-back {
+  background: #0369a1;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}

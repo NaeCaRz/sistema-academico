@@ -1,0 +1,61 @@
+
+.grades-container {
+  padding: 1rem;
+}
+
+.filters-card {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  background: white;
+  padding: 1rem;
+  border-radius: 1rem;
+  border: 1px solid #eef2ff;
+}
+
+.filter-group {
+  flex: 1;
+}
+.filter-group label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #475569;
+  margin-bottom: 0.3rem;
+}
+.filter-group select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+}
+
+.grade-input {
+  width: 70px;
+  padding: 0.3rem;
+  text-align: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.3rem;
+}
+
+.loading-message, .error-message, .no-data {
+  text-align: center;
+  padding: 2rem;
+}
+
+.error-message {
+  color: #b91c1c;
+  background: #fee2e2;
+  border-radius: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .filters-card {
+    flex-direction: column;
+  }
+  .grade-input {
+    width: 50px;
+  }
+}

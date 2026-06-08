@@ -1,0 +1,114 @@
+<div class="users-dashboard">
+  <!-- Cabecera -->
+  <div class="dashboard-header">
+    <div class="title-section">
+      <h1>Gestión de Usuarios</h1>
+      <p>Administra las cuentas de docentes, estudiantes y personal</p>
+    </div>
+    <button class="btn-new" (click)="openModal()">
+      + Nuevo Usuario
+    </button>
+  </div>
+
+  <!-- Tarjetas KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title">TOTAL USUARIOS</div>
+      <div class="kpi-value">{{ totalUsuarios }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">ADMINISTRADORES</div>
+      <div class="kpi-value">{{ totalAdmin }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">PROFESORES</div>
+      <div class="kpi-value">{{ totalTeacher }}</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">ESTUDIANTES</div>
+      <div class="kpi-value">{{ totalStudent }}</div>
+    </div>
+  </div>
+
+  <!-- Barra de búsqueda y filtros -->
+  <div class="filters-bar">
+    <input type="text" placeholder="Buscar por usuario o email..." [(ngModel)]="searchText" (input)="filterUsers()">
+    <select [(ngModel)]="filterRol" (change)="filterUsers()">
+      <option value="">Todos los roles</option>
+      <option value="admin">Administrador</option>
+      <option value="teacher">Profesor</option>
+      <option value="student">Estudiante</option>
+    </select>
+  </div>
+
+  <!-- Tabla de usuarios -->
+  <div class="table-container">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th>USUARIO</th>
+          <th>EMAIL</th>
+          <th>ROL</th>
+          <th>ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of usuariosFiltrados | slice: (page-1)*pageSize : page*pageSize">
+          <td class="user-cell">
+            <div class="avatar-circle">{{ getInitials(u.username) }}</div>
+            <div class="user-details">
+              <strong>{{ u.username }}</strong><br>
+              <span>ID: {{ u.id }}</span>
+            </div>
+          </td>
+          <td>{{ u.email }}</td>
+          <td>
+            <span class="role-badge" [ngClass]="u.role">
+              {{ u.role === 'admin' ? 'Administrador' : (u.role === 'teacher' ? 'Profesor' : 'Estudiante') }}
+            </span>
+          </td>
+          <td class="actions">
+            <button class="icon-btn edit" (click)="openModal(true, u)">✏️</button>
+            <button class="icon-btn delete" (click)="deleteUser(u.id)">🗑️</button>
+          </td>
+        </tr>
+        <tr *ngIf="usuariosFiltrados.length === 0">
+          <td colspan="4" class="no-data">No hay usuarios que coincidan</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginación -->
+  <div class="pagination-info" *ngIf="usuariosFiltrados.length > pageSize">
+    <span>Mostrando {{ (page-1)*pageSize + 1 }} - {{ (page-1)*pageSize + (usuariosFiltrados | slice: (page-1)*pageSize : page*pageSize).length }} de {{ usuariosFiltrados.length }} usuarios</span>
+    <div class="pagination-controls">
+      <button (click)="page = page-1" [disabled]="page === 1">Anterior</button>
+      <span>Página {{ page }} de {{ totalPages }}</span>
+      <button (click)="page = page+1" [disabled]="page === totalPages">Siguiente</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal (se mantiene igual) -->
+<div *ngIf="showModal" class="modal">
+  <div class="modal-content">
+    <h3>{{ editMode ? 'Editar Usuario' : 'Nuevo Usuario' }}</h3>
+    <label>Usuario *</label>
+    <input [(ngModel)]="formData.username" required>
+    <label>Email *</label>
+    <input type="email" [(ngModel)]="formData.email" required>
+    <label *ngIf="!editMode">Contraseña *</label>
+    <input *ngIf="!editMode" type="password" [(ngModel)]="formData.password" required>
+    <label>Rol</label>
+    <select [(ngModel)]="formData.role">
+      <option value="admin">Administrador</option>
+      <option value="teacher">Profesor</option>
+      <option value="student">Estudiante</option>
+    </select>
+    <div class="modal-actions">
+      <button (click)="saveUser()">Guardar</button>
+      <button (click)="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,137 @@
+<div class="observaciones-container">
+  <!-- Encabezado -->
+  <div class="page-header">
+    <h1>Gestión de Observaciones</h1>
+    <p>Registra y administra el desempeño conductual y académico de tus grupos.</p>
+  </div>
+
+  <!-- Tarjetas de resumen + Tip Docente en un layout de dos columnas -->
+  <div class="dashboard-layout">
+    <div class="main-cards">
+      <div class="resumen-cards">
+        <div class="card">
+          <h3>Resumen Semanal</h3>
+          <div class="card-value">{{ resumen.total_semana || 0 }}</div>
+          <div class="card-description">Has registrado {{ resumen.total_semana || 0 }} nuevas observaciones esta semana.</div>
+          <div class="card-trend" [class.positive]="resumen.porcentaje_cambio >= 0">
+            {{ resumen.porcentaje_cambio > 0 ? '+' : '' }}{{ resumen.porcentaje_cambio || 0 }}% 
+            <span>Vs. semana pasada</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Estudiantes en Riesgo</h3>
+          <div class="card-value">{{ resumen.estudiantes_en_riesgo || 0 }}</div>
+          <div class="card-note">Con observaciones críticas</div>
+          <button class="btn-report-link" (click)="verReporteDetallado()">Ver reporte detallado →</button>
+        </div>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">💡</div>
+      <div class="tip-title">Tip Docente</div>
+      <div class="tip-text">
+        Recuerda que las observaciones cualitativas ayudan al equipo de bienestar a detectar riesgos tempranos.
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters-card">
+    <div class="filter-group">
+      <label>Buscar Estudiantes</label>
+      <input type="text" [(ngModel)]="busquedaTexto" placeholder="Nombre o apellido" (input)="aplicarFiltros()">
+    </div>
+    <div class="filter-group">
+      <label>Grupo</label>
+      <select [(ngModel)]="filtroGrupoId" (change)="aplicarFiltros()">
+        <option [value]="null">Todos</option>
+        <option *ngFor="let g of grupos" [value]="g.id">{{ g.nombre }}</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <label>Tipo de Observación</label>
+      <select [(ngModel)]="filtroCategoria" (change)="aplicarFiltros()">
+        <option value="">Todas</option>
+        <option value="ACADEMICA">Académica</option>
+        <option value="ASISTENCIA">Asistencia</option>
+        <option value="CONVIVENCIA">Convivencia</option>
+      </select>
+    </div>
+    <button class="btn-new" (click)="openModal()">+ Nueva Observación</button>
+  </div>
+
+  <!-- Tabla de observaciones -->
+  <div *ngIf="loading" class="loading-message">Cargando observaciones...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
+
+  <div *ngIf="!loading && observacionesFiltradas.length > 0">
+    <table class="observaciones-table">
+      <thead>
+        <tr><th>ESTUDIANTE</th><th>FECHA</th><th>CATEGORÍA</th><th>DESCRIPCIÓN</th><th>RIESGO</th><th>ACCIONES</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let obs of observacionesPaginadas">
+          <td class="student-cell">
+            <div class="student-avatar">{{ obs.estudiante_nombre | slice:0:1 }}{{ obs.estudiante_apellidos | slice:0:1 }}</div>
+            <div class="student-info">
+              <strong>{{ obs.estudiante_nombre }} {{ obs.estudiante_apellidos }}</strong>
+              <div class="student-id">ID: {{ obs.estudiante_matricula || obs.estudiante_id }}</div>
+            </div>
+          </td>
+          <td>{{ obs.fecha_formateada || (obs.fecha | date:'MMM dd, yyyy') }}</td>
+          <td>{{ obs.categoria | titlecase }}</td>
+          <td>{{ obs.descripcion | slice:0:80 }}{{ obs.descripcion.length > 80 ? '...' : '' }}</td>
+          <td><span class="riesgo-badge" [ngClass]="obs.riesgo | lowercase">{{ obs.riesgo }}</span></td>
+          <td class="actions">
+            <button class="edit-btn" (click)="openModal(true, obs)">✏️</button>
+            <button class="delete-btn" (click)="deleteObservacion(obs.id)">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Paginación y contador -->
+    <div class="pagination-info">
+      <span>Mostrando {{ inicioMostrando + 1 }}-{{ finMostrando }} de {{ observacionesFiltradas.length }} observaciones</span>
+      <div class="pagination-controls" *ngIf="totalPaginas > 1">
+        <button (click)="cambiarPagina(paginaActual - 1)" [disabled]="paginaActual === 1">Anterior</button>
+        <span>Página {{ paginaActual }} de {{ totalPaginas }}</span>
+        <button (click)="cambiarPagina(paginaActual + 1)" [disabled]="paginaActual === totalPaginas">Siguiente</button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && observacionesFiltradas.length === 0 && !error" class="empty-message">
+    No hay observaciones registradas.
+  </div>
+</div>
+
+<!-- Modal (sin cambios) -->
+<div *ngIf="showModal" class="modal" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h3>{{ editMode ? 'Editar Observación' : 'Nueva Observación' }}</h3>
+    <label>Estudiante *</label>
+    <select [(ngModel)]="formData.estudiante_id" required>
+      <option [value]="null">-- Seleccione --</option>
+      <option *ngFor="let e of estudiantes" [value]="e.id">{{ e.nombre }} {{ e.apellidos }} ({{ e.matricula }})</option>
+    </select>
+    <label>Tipo *</label>
+    <select [(ngModel)]="formData.categoria" required>
+      <option value="ACADEMICA">Académica</option>
+      <option value="ASISTENCIA">Asistencia</option>
+      <option value="CONVIVENCIA">Convivencia</option>
+    </select>
+    <label>Descripción *</label>
+    <textarea [(ngModel)]="formData.descripcion" rows="4" required></textarea>
+    <label>Riesgo</label>
+    <select [(ngModel)]="formData.riesgo">
+      <option value="BAJO">Bajo</option>
+      <option value="MEDIO">Medio</option>
+      <option value="CRITICO">Crítico</option>
+    </select>
+    <div class="modal-actions">
+      <button (click)="saveObservacion()">Guardar</button>
+      <button (click)="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>

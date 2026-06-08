@@ -1,0 +1,30 @@
+<div class="help-container">
+  <div class="page-header">
+    <h1>Centro de Ayuda</h1>
+    <p>Resuelve tus dudas sobre el sistema</p>
+  </div>
+
+  <div class="faq-section">
+    <h2>Preguntas Frecuentes</h2>
+    <div class="faq-item" *ngFor="let faq of faqs">
+      <div class="faq-question" (click)="faq.open = !faq.open">
+        <span class="material-symbols-outlined">{{ faq.open ? 'expand_less' : 'chevron_right' }}</span>
+        <strong>{{ faq.question }}</strong>
+      </div>
+      <div class="faq-answer" *ngIf="faq.open">
+        <p>{{ faq.answer }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-card">
+    <h3>¿No encuentras lo que buscas?</h3>
+    <p>Contacta con soporte técnico:</p>
+    <div class="contact-info">
+      <span class="material-symbols-outlined">mail</span> soporte@uci.cu
+    </div>
+    <div class="contact-info">
+      <span class="material-symbols-outlined">call</span> +53 7 123 4567
+    </div>
+  </div>
+</div>

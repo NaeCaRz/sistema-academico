@@ -1,0 +1,99 @@
+<div class="app-layout">
+    <aside class="sidebar">
+  <!-- Enlaces comunes a todos los autenticados -->
+  <a routerLink="/home" routerLinkActive="active" class="nav-item">
+    <span class="material-symbols-outlined">home</span> Inicio
+  </a>
+
+  <!-- Enlaces de Administrador -->
+  <ng-container *ngIf="role === 'admin'">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">dashboard</span> Dashboard
+    </a>
+    <a routerLink="/mipanel" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">account_circle</span> Mi Panel
+    </a>
+    <a routerLink="/students" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">groups</span> Student Registry
+    </a>
+    <a routerLink="/academic-records" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">menu_book</span> Academic Records
+    </a>
+    <a routerLink="/attendance" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">event</span> Attendance
+    </a>
+    <a routerLink="/tasks" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">task</span> Tasks
+    </a>
+    <a routerLink="/administration" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">admin_panel_settings</span> Administration
+    </a>
+    <a routerLink="/observaciones" routerLinkActive="active" class="nav-item">
+  <span class="material-symbols-outlined">feedback</span> Observaciones
+</a>
+
+  </ng-container>
+
+  <!-- Enlaces de Profesor -->
+  <ng-container *ngIf="role === 'teacher'">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">dashboard</span> Dashboard
+    </a>
+     <a routerLink="/mipanel" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">account_circle</span> Mi Panel
+    </a>
+    <a routerLink="/students" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">groups</span> Mis Estudiantes
+    </a>
+    <a routerLink="/academic-records" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">grade</span> Calificaciones
+    </a>
+    <a routerLink="/attendance" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">event</span> Asistencia
+    </a>
+    <a routerLink="/tasks" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">task</span> Tareas
+    </a>
+    <a routerLink="/observaciones" routerLinkActive="active" class="nav-item">
+  <span class="material-symbols-outlined">feedback</span> Observaciones
+</a>
+   
+  </ng-container>
+
+  <!-- Enlaces de Estudiante -->
+  <ng-container *ngIf="role === 'student'">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">dashboard</span> Dashboard
+    </a>
+    <a routerLink="/mipanel" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">account_circle</span> Mi Panel
+    </a>
+    <a routerLink="/grades" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">grade</span> Mis Calificaciones
+    </a>
+    <a routerLink="attendance" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">event</span> Mi Asistencia
+    </a>
+    <a routerLink="/tasks" routerLinkActive="active" class="nav-item">
+      <span class="material-symbols-outlined">task</span> Mis Tareas
+    </a>
+  </ng-container>
+
+  <a routerLink="/help" routerLinkActive="active" class="nav-item">
+  <span class="material-symbols-outlined">help</span>
+  <span>Help Center</span>
+</a>
+
+
+  <!-- Acciones comunes (Cerrar sesión) -->
+  <div class="sidebar-footer">
+    <button (click)="logout()" class="nav-item logout-btn">
+      <span class="material-symbols-outlined">logout</span> Cerrar sesión
+    </button>
+  </div>
+    </aside>
+
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
