@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
@@ -55,7 +55,8 @@ export class AcademicRecords implements OnInit {
     private asignaturaService: AsignaturaService,
     private periodoService: PeriodoService,
     private matriculaService: MatriculaService,
-    private calificacionService: CalificacionService
+    private calificacionService: CalificacionService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit() {
@@ -83,11 +84,13 @@ export class AcademicRecords implements OnInit {
         }
         this.loadMatriculas();
         this.loading = false;
+        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Error cargando datos iniciales', err);
         this.error = 'No se pudieron cargar las asignaturas o períodos.';
         this.loading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -102,11 +105,17 @@ export class AcademicRecords implements OnInit {
   }
 
   nextPage(): void {
-    if (this.currentPage < this.totalPages) this.currentPage++;
+    if (this.currentPage < this.totalPages) {
+      this.currentPage++;
+      this.cdr.detectChanges();
+    }
   }
 
   prevPage(): void {
-    if (this.currentPage > 1) this.currentPage--;
+    if (this.currentPage > 1) {
+      this.currentPage--;
+      this.cdr.detectChanges();
+    }
   }
 
   onSubjectChange() {
@@ -153,6 +162,7 @@ export class AcademicRecords implements OnInit {
           this.error = '⚠️ No hay estudiantes matriculados en esta materia y período. Verifica que existan matrículas en la BD.';
           this.estudiantes = [];
           this.loading = false;
+          this.cdr.detectChanges();
           return;
         }
 
@@ -168,6 +178,7 @@ export class AcademicRecords implements OnInit {
           promedio: null
         }));
 
+        this.cdr.detectChanges(); // Actualizar la tabla inmediatamente
         // Una vez cargados los estudiantes, buscamos sus calificaciones
         this.loadCalificaciones();
       },
@@ -175,6 +186,7 @@ export class AcademicRecords implements OnInit {
         console.error('❌ Error en getMatriculas:', err);
         this.error = 'Error al cargar estudiantes. Revisa la consola y la conexión con el backend.';
         this.loading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -197,10 +209,12 @@ export class AcademicRecords implements OnInit {
           }
         });
         this.loading = false;
+        this.cdr.detectChanges(); // Refrescar después de asignar notas
       },
       error: (err) => {
         console.error('Error cargando calificaciones:', err);
-        this.loading = false; // Asegurar que el loading se quite aunque fallen las calificaciones
+        this.loading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -213,6 +227,7 @@ export class AcademicRecords implements OnInit {
     ];
     this.error = '';
     this.loading = false;
+    this.cdr.detectChanges();
   }
 
   calcularPromedio(est: EstudianteConNotas): number {
@@ -233,7 +248,10 @@ export class AcademicRecords implements OnInit {
     };
     if (est.calificacion_id) {
       this.calificacionService.updateCalificacion(est.calificacion_id, data).subscribe({
-        next: () => console.log('Calificación actualizada'),
+        next: () => {
+          console.log('Calificación actualizada');
+          this.cdr.detectChanges();
+        },
         error: (err) => console.error(err)
       });
     } else {
@@ -241,6 +259,7 @@ export class AcademicRecords implements OnInit {
         next: (newCal: any) => {
           est.calificacion_id = newCal.id;
           console.log('Calificación creada');
+          this.cdr.detectChanges();
         },
         error: (err) => console.error(err)
       });

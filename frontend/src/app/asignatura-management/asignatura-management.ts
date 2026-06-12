@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AsignaturaService } from '../services/asignatura.service';
@@ -34,6 +34,7 @@ export class AsignaturaManagement implements OnInit {
   // Paginación
   page = 1;
   pageSize = 10;
+  Math = Math; // Exponer Math para la plantilla
 
   // Datos para gráficos
   creditosPorCarrera: any[] = [];
@@ -41,7 +42,8 @@ export class AsignaturaManagement implements OnInit {
 
   constructor(
     private asignaturaService: AsignaturaService,
-    private carreraService: CarreraService
+    private carreraService: CarreraService,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -49,6 +51,28 @@ export class AsignaturaManagement implements OnInit {
     this.loadCarreras();
   }
 
+  get paginatedAsignaturas(): any[] {
+    const start = (this.page - 1) * this.pageSize;
+    return this.asignaturasFiltradas.slice(start, start + this.pageSize);
+  }
+
+  get totalPages(): number {
+    return Math.ceil(this.asignaturasFiltradas.length / this.pageSize);
+  }
+
+  nextPage(): void {
+    if (this.page < this.totalPages) {
+      this.page++;
+      this.cdr.detectChanges();
+    }
+  }
+
+  prevPage(): void {
+    if (this.page > 1) {
+      this.page--;
+      this.cdr.detectChanges();
+    }
+  }
 
   loadAsignaturas() {
     this.loading = true;
@@ -62,16 +86,17 @@ export class AsignaturaManagement implements OnInit {
           lista = data.results;
         }
         this.asignaturas = lista;
-        // 🔄 Actualizar KPIs, gráficos y filtros después de cargar
         this.calcularKPIs();
         this.actualizarGraficos();
-        this.filterAsignaturas();
+        this.filterAsignaturas(); // esto resetea página y actualiza filtrados
         this.loading = false;
+        this.cdr.detectChanges(); // 🔄 forzar actualización de vista
       },
       error: (err) => {
         console.error(err);
         this.error = 'Error al cargar asignaturas.';
         this.loading = false;
+        this.cdr.detectChanges();
       }
     });
   }
@@ -80,7 +105,8 @@ export class AsignaturaManagement implements OnInit {
     this.carreraService.getCarreras().subscribe({
       next: (data: any) => {
         this.carreras = Array.isArray(data) ? data : data.results || [];
-        this.totalCarreras = this.carreras.length;   // ← actualizar KPI de carreras
+        this.totalCarreras = this.carreras.length;
+        this.cdr.detectChanges();
       },
       error: (err) => console.error('Error al cargar carreras', err)
     });
@@ -128,10 +154,7 @@ export class AsignaturaManagement implements OnInit {
     }
     this.asignaturasFiltradas = filtered;
     this.page = 1;
-  }
-
-  get totalPages(): number {
-    return Math.ceil(this.asignaturasFiltradas.length / this.pageSize);
+    this.cdr.detectChanges(); // forzar actualización de la vista después de filtrar
   }
 
   getHeatClass(valor: number): string {
@@ -165,41 +188,48 @@ export class AsignaturaManagement implements OnInit {
     this.showModal = false;
     this.editMode = false;
     this.formData = {};
+    this.cdr.detectChanges();
   }
 
- saveAsignatura() {
-  const data = {
-    codigo: this.formData.codigo,
-    nombre: this.formData.nombre,
-    creditos: this.formData.creditos,
-    carrera: this.formData.carrera_id   // ← cambiar de 'carrera_id' a 'carrera'
-  };
-  if (this.editMode) {
-    if (!this.formData.id) {
-      console.error('No se puede actualizar: falta el ID');
-      return;
+  saveAsignatura() {
+    const data = {
+      codigo: this.formData.codigo,
+      nombre: this.formData.nombre,
+      creditos: this.formData.creditos,
+      carrera: this.formData.carrera_id
+    };
+    if (this.editMode) {
+      if (!this.formData.id) {
+        console.error('No se puede actualizar: falta el ID');
+        return;
+      }
+      this.asignaturaService.updateAsignatura(this.formData.id, data).subscribe({
+        next: () => {
+          this.loadAsignaturas();
+          this.closeModal();
+          this.cdr.detectChanges();
+        },
+        error: (err) => console.error('Error actualizando:', err)
+      });
+    } else {
+      this.asignaturaService.createAsignatura(data).subscribe({
+        next: () => {
+          this.loadAsignaturas();
+          this.closeModal();
+          this.cdr.detectChanges();
+        },
+        error: (err) => console.error('Error creando:', err)
+      });
     }
-    this.asignaturaService.updateAsignatura(this.formData.id, data).subscribe({
-      next: () => {
-        this.loadAsignaturas();
-        this.closeModal();
-      },
-      error: (err) => console.error('Error actualizando:', err)
-    });
-  } else {
-    this.asignaturaService.createAsignatura(data).subscribe({
-      next: () => {
-        this.loadAsignaturas();
-        this.closeModal();
-      },
-      error: (err) => console.error('Error creando:', err)
-    });
   }
-}
+
   deleteAsignatura(id: number) {
     if (confirm('¿Eliminar asignatura?')) {
       this.asignaturaService.deleteAsignatura(id).subscribe({
-        next: () => this.loadAsignaturas(),
+        next: () => {
+          this.loadAsignaturas();
+          this.cdr.detectChanges();
+        },
         error: (err) => console.error(err)
       });
     }

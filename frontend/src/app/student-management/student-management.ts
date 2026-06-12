@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { StudentService } from '../services/student.service';
+import { ChangeDetectorRef } from '@angular/core';
+
 
 @Component({
   selector: 'app-student-management',
@@ -38,7 +40,11 @@ export class StudentManagement implements OnInit {
   loading = false;
   error: string | null = null;
 
-  constructor(private studentService: StudentService) {}
+  constructor(private studentService: StudentService,   
+              private cdr: ChangeDetectorRef
+) {}
+   
+
 
   ngOnInit(): void {
     this.loadEstudiantes();
@@ -69,7 +75,8 @@ export class StudentManagement implements OnInit {
         }));
         this.calcularKPIs();
         this.filterStudents();
-        this.loading = false;
+         this.cdr.detectChanges();
+         this.loading = false;
       },
       error: (err) => { /* ... */ }
     });

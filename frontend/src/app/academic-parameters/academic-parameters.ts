@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -33,30 +33,37 @@ export class AcademicParameters {
     { nombre: 'Tutor Académico', email: true, sistema: true, push: true }
   ];
 
-  // Agregamos 'icon' como opcional para evitar errores
+  // Historial con icono opcional
   historial: { descripcion: string; autor: string; fecha: Date; valores: string | null; icon?: string }[] = [
     { descripcion: 'Umbral de Asistencia actualizado', autor: 'Dr. Ricardo Vega', fecha: new Date(Date.now() - 2*60*60*1000), valores: '70% → 75%', icon: 'person' },
     { descripcion: 'Nuevo canal de notificación: PUSH', autor: 'Admin Sistema', fecha: new Date(Date.now() - 24*60*60*1000), valores: null, icon: 'settings_suggest' },
     { descripcion: 'Ajuste de tiempo de escalamiento', autor: 'Ing. Maria Lopez', fecha: new Date('2023-10-12'), valores: null, icon: 'warning' }
   ];
 
+  // Exponer Math por si se necesita en la plantilla
+  Math = Math;
+
+  constructor(private cdr: ChangeDetectorRef) {}
+
   guardarCambios() {
     console.log('Guardando parámetros:', this.parametros);
     console.log('Escalamiento:', this.escalamiento);
     console.log('Canales:', this.rolesCanales);
     alert('Parámetros guardados (simulación)');
-    // Ahora nuevaEntrada incluye la propiedad icon (opcional pero la agregamos)
+    
     const nuevaEntrada = {
       descripcion: 'Parámetros actualizados',
       autor: 'Usuario actual',
       fecha: new Date(),
       valores: 'Múltiples cambios',
-      icon: 'save'   // ← agregamos icon
+      icon: 'save'
     };
     this.historial.unshift(nuevaEntrada);
+    this.cdr.detectChanges(); // Forzar actualización de la vista
   }
 
   verHistorialCompleto() {
     alert('Función para ver historial completo');
+    // Aquí se podría navegar a una página de historial detallado
   }
 }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-task-management',
   standalone: true,
   imports: [CommonModule, FormsModule],
-  templateUrl: './tasks.html',
+  templateUrl: './tasks.html',  // Asegúrate de que el nombre del archivo coincida
   styleUrls: ['./tasks.css']
 })
 export class TasksComponent {
@@ -28,6 +28,11 @@ export class TasksComponent {
     { id: 3, fechaEnvio: '--', estudiante: 'Elena Rodríguez', estado: 'PENDIENTE', archivo: null, calificacion: null },
     { id: 4, fechaEnvio: '18 Mayo, 09:30 AM', estudiante: 'Carlos Díaz', estado: 'ENTREGADO', archivo: 'carlos.zip', calificacion: 88 }
   ];
+
+  // Exponer Math para usar en la plantilla (ej. Math.min)
+  Math = Math;
+
+  constructor(private cdr: ChangeDetectorRef) {}
 
   get tareasFiltradas() {
     if (!this.searchText) return this.tareas;
@@ -54,12 +59,27 @@ export class TasksComponent {
   }
 
   getInitials(nombre: string): string {
-    const partes = nombre.split(' ');
+    const partes = nombre.trim().split(' ');
     if (partes.length >= 2) return (partes[0][0] + partes[1][0]).toUpperCase();
-    return nombre.substring(0, 2).toUpperCase();
+    if (partes.length === 1 && partes[0].length >= 2) return partes[0].substring(0, 2).toUpperCase();
+    return '??';
   }
 
   filterData() {
-    this.page = 1;
+    this.page = 1;          // resetear página al filtrar
+    this.cdr.detectChanges(); // forzar actualización de la vista
+  }
+
+  // Métodos de paginación (por si los usas en la plantilla)
+  nextPage() {
+    if (this.page < this.totalPages) {
+      this.page++;
+    }
+  }
+
+  prevPage() {
+    if (this.page > 1) {
+      this.page--;
+    }
   }
 }
